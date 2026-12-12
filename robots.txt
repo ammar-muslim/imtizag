@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /thanks/
+
+Sitemap: https://ammar-muslim.github.io/opercode/sitemap.xml
