@@ -39,11 +39,16 @@ const services: Service[] = [
   },
 ];
 
+/* صور الأعمال محفوظة في public/assets، ومسارها بيختلف وقت النشر على GitHub Pages. */
+const assetBase = process.env.GH_PAGES ? "/opercode" : "";
+
 type Project = {
   title: string;
   category: string;
   description: string;
   url: string;
+  image: string;
+  imageAlt: string;
 };
 
 const projects: Project[] = [
@@ -53,42 +58,56 @@ const projects: Project[] = [
     description:
       "وسيط عقاري في الرياض وجدة والدمام، حاسبة تمويل وتواصل واتساب.",
     url: "https://ammar-muslim.github.io/aqar-demo/",
+    image: `${assetBase}/assets/aqar.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع بنيان العقارية: صورة فيلا مع نموذج بحث عن عقار",
   },
   {
     title: "مجمع د. أحمد ابانمي الطبي",
     category: "عيادة",
     description: "شبكة تخصصات وشرح لكل قسم، وترتيب واضح للمعلومات.",
     url: "https://ammar-muslim.github.io/abanomy-clinic-demo/",
+    image: `${assetBase}/assets/abanomy.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع مجمع د. أحمد ابانمي الطبي: صورة الاستقبال وقائمة التخصصات",
   },
   {
     title: "قاعة كريستال",
     category: "مناسبات",
     description: "معرض صور القاعات وتفاصيل الأقسام وطلب معاينة.",
     url: "https://ammar-muslim.github.io/crystal-hall-demo/",
+    image: `${assetBase}/assets/crystal.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع قاعة كريستال: صورة القاعة الرئيسية بالثريات",
   },
   {
     title: "رويال للأثاث",
     category: "أثاث",
     description: "أقسام المنتجات والمعرض وطلب عرض سعر.",
     url: "https://ammar-muslim.github.io/royal-furniture-demo/",
+    image: `${assetBase}/assets/royal.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع رويال للأثاث: صورة صالة معروضات الأثاث",
   },
   {
     title: "روز حلم",
     category: "ورد وهدايا",
     description: "باقات ورد وعلب هدايا وتنسيق مناسبات داخل الرياض.",
     url: "https://ammar-muslim.github.io/roz-hallam-demo/",
+    image: `${assetBase}/assets/roz.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع روز حلم: صورة باقة ورد طبيعي",
   },
   {
     title: "سكة الزهور",
     category: "تنسيق حفلات",
     description: "كوش أعراس واستقبال وتنسيق طاولات.",
     url: "https://ammar-muslim.github.io/sikat-alzhor-demo/",
+    image: `${assetBase}/assets/sikat.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع سكة الزهور: صورة كوش أعراس منسّق بالورد",
   },
   {
     title: "رواق العقارية",
     category: "عقارات",
     description: "وساطة عقارية في القاهرة الكبرى، وحدات بعد معاينة وتقييم.",
     url: "https://ammar-muslim.github.io/rawaq/",
+    image: `${assetBase}/assets/rawaq.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع رواق العقارية: صورة فيلا ونموذج بحث",
   },
 ];
 
@@ -247,29 +266,44 @@ export default function Home() {
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col gap-3 py-6 sm:flex-row sm:items-baseline sm:gap-8 sm:py-7"
+                    className="group block py-6 sm:py-7"
                   >
-                    <span className="hidden shrink-0 text-xs text-fog sm:block sm:w-8">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="text-lg font-medium transition-colors group-hover:text-accent">
-                          {project.title}
-                        </h3>
-                        <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fog">
-                          {project.category}
-                        </span>
-                      </div>
-                      <p className="mt-2 max-w-2xl text-sm leading-7 text-fog">
-                        {project.description}
-                      </p>
+                    <div className="overflow-hidden rounded-xl border border-line bg-panel">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] w-full object-cover object-top transition-opacity duration-300 group-hover:opacity-90"
+                      />
                     </div>
 
-                    <span className="shrink-0 text-sm text-fog transition-colors group-hover:text-accent">
-                      زيارة الموقع ↗
-                    </span>
+                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-8">
+                      <span className="hidden shrink-0 text-xs text-fog sm:block sm:w-8">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h3 className="text-lg font-medium transition-colors group-hover:text-accent">
+                            {project.title}
+                          </h3>
+                          <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fog">
+                            {project.category}
+                          </span>
+                        </div>
+                        <p className="mt-2 max-w-2xl text-sm leading-7 text-fog">
+                          {project.description}
+                        </p>
+                      </div>
+
+                      <span className="shrink-0 text-sm text-fog transition-colors group-hover:text-accent">
+                        زيارة الموقع ↗
+                      </span>
+                    </div>
                   </a>
                 </li>
               ))}
