@@ -5,8 +5,8 @@
    لو سيبتهم فاضيين، الموقع هيعرض علامة واضحة إنهم محتاجين تعديل.
 ------------------------------------------------------------------- */
 const contact = {
-  whatsappNumber: "",
-  email: "",
+  whatsappNumber: "201029167957",
+  email: "ammarsbus@gmail.com",
 };
 
 const whatsappHref = contact.whatsappNumber
