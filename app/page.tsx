@@ -1,450 +1,279 @@
-/* ------------------------------------------------------------------
-   بيانات التواصل — عدّل هنا فقط.
-   whatsappNumber: الرقم بالصيغة الدولية بدون + وبدون مسافات، مثال "201012345678"
-   email: البريد كما هو، مثال "hello@opercode.com"
-   لو سيبتهم فاضيين، الموقع هيعرض علامة واضحة إنهم محتاجين تعديل.
-------------------------------------------------------------------- */
-const contact = {
-  whatsappNumber: "201029167957",
-  email: "ammarsbus@gmail.com",
-};
+import Link from "next/link";
+import { Section, SectionHead, Bullets, FaqList, CtaBlock } from "@/components/ui";
+import { ProjectCard, DemoCard, ServiceCard } from "@/components/Cards";
+import { services } from "@/content/services";
+import { demos } from "@/content/demos";
+import { projects } from "@/content/projects";
+import { plans, priceFactors } from "@/content/pricing";
+import { faqs } from "@/content/faqs";
+import { site, whatsappHref, asset, arNum } from "@/content/site";
 
-const whatsappHref = contact.whatsappNumber
-  ? `https://wa.me/${contact.whatsappNumber}`
-  : "#contact";
+const sectors = ["عقارات", "عيادات", "قاعات ومناسبات", "تجزئة"];
 
-const emailHref = contact.email ? `mailto:${contact.email}` : "#contact";
-
-type Service = {
-  title: string;
-  body: string;
-};
-
-const services: Service[] = [
+const why = [
   {
-    title: "مواقع الشركات والصفحات التعريفية",
-    body: "صفحة تعريفية أو لاندنج تقول اللي بتعمله بوضوح، بالعربي، وبتحمّل بسرعة على الموبايل.",
+    title: "سعر معلن قبل ما تبدأ",
+    body: "عرض سعر ثابت مكتوب فيه اللي داخل واللي مش داخل. مفيش رقم جديد بيظهر في النص.",
   },
   {
-    title: "المتاجر الإلكترونية",
-    body: "متجر يعرض المنتجات ويستقبل الطلبات، بأقسام مرتبة وصفحة منتج مفهومة ومسار شراء قصير.",
+    title: "تشوف الشغل قبل ما تدفع",
+    body: "نماذج كاملة تفتحها وتتنقل فيها، ومشاريع شغالة على النت. القرار بيتبني على حاجة شفتها.",
   },
   {
-    title: "تطبيقات الويب",
-    body: "أداة أو نظام صغير يسهّل عملية عندك: حجز، طلب، متابعة، أو لوحة داخلية لفريقك.",
-  },
-  {
-    title: "تحسين المواقع القائمة وصيانتها",
-    body: "الموقع موجود بس بطيء أو مش مضبوط على الموبايل أو صعب تعدّل فيه. نراجع ونصلّح ونخلّيه قابل للإدارة.",
+    title: "نطاق ومدة مكتوبين",
+    body: "إيه اللي هيتسلم وإمتى، في عرض السعر قبل البدء. والتعديلات بتتفق قبل الشغل مش بعده.",
   },
 ];
 
-/* صور الأعمال محفوظة في public/assets، ومسارها بيختلف وقت النشر على GitHub Pages. */
-const assetBase = process.env.GH_PAGES ? "/opercode" : "";
-
-type Project = {
-  title: string;
-  category: string;
-  description: string;
-  url: string;
-  image: string;
-  imageAlt: string;
-};
-
-const realProjects: Project[] = [
-  {
-    title: "مدار للإلكترونيات",
-    category: "تجزئة",
-    description:
-      "متجر إلكترونيات عربي كامل: أقسام للمنتجات وبحث وسلة، مبني على Next.js.",
-    url: "https://the-store-woad.vercel.app",
-    image: `${assetBase}/assets/store.webp`,
-    imageAlt:
-      "لقطة من الصفحة الرئيسية لمتجر مدار للإلكترونيات: بانر أجهزة تكييف وقائمة أقسام المنتجات",
-  },
-  {
-    title: "تقوى",
-    category: "تطبيق ويب",
-    description:
-      "موقع إسلامي فيه مواقيت الصلاة، وكتب ومقالات، ومسار للعلم الشرعي، ووضع ليلي.",
-    url: "https://taqwa-zgvn.vercel.app",
-    image: `${assetBase}/assets/taqwa.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع تقوى: مواقيت الصلاة وقائمة الأقسام",
-  },
-  {
-    title: "الموقع الشخصي",
-    category: "بورتفوليو",
-    description:
-      "صفحة شخصية بالإنجليزي: تقديم وأعمال وتواصل، بتصميم داكن ولمسة خضراء.",
-    url: "https://ammar-portfolio-rho-nine.vercel.app",
-    image: `${assetBase}/assets/portfolio.webp`,
-    imageAlt:
-      "لقطة من الصفحة الرئيسية للموقع الشخصي: الاسم والمسمى وزرّا الأعمال والتواصل",
-  },
+const steps = [
+  { n: "١", title: "مكالمة ٣٠ دقيقة", body: "نفهم النشاط، والعميل اللي بيوصلك، واللي محتاج يتحل. من غير عرض ولا بيع." },
+  { n: "٢", title: "عرض سعر ونطاق", body: "مكتوب: الصفحات، اللي داخل، اللي مش داخل، السعر، والمدة." },
+  { n: "٣", title: "تصميم ومراجعة", body: "تشوف شكل الصفحات وتعدّل عليه قبل التنفيذ، مش بعده." },
+  { n: "٤", title: "إطلاق وتسليم", body: "ننشر الموقع، ونشرحلك إزاي تعدّل المحتوى بنفسك، والموقع يبقى ملكك." },
 ];
 
-const projects: Project[] = [
-  {
-    title: "بنيان العقارية",
-    category: "عقارات",
-    description:
-      "وسيط عقاري في الرياض وجدة والدمام، حاسبة تمويل وتواصل واتساب.",
-    url: "https://ammar-muslim.github.io/aqar-demo/",
-    image: `${assetBase}/assets/aqar.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع بنيان العقارية: صورة فيلا مع نموذج بحث عن عقار",
-  },
-  {
-    title: "مجمع د. أحمد ابانمي الطبي",
-    category: "عيادة",
-    description: "شبكة تخصصات وشرح لكل قسم، وترتيب واضح للمعلومات.",
-    url: "https://ammar-muslim.github.io/abanomy-clinic-demo/",
-    image: `${assetBase}/assets/abanomy.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع مجمع د. أحمد ابانمي الطبي: صورة الاستقبال وقائمة التخصصات",
-  },
-  {
-    title: "قاعة كريستال",
-    category: "مناسبات",
-    description: "معرض صور القاعات وتفاصيل الأقسام وطلب معاينة.",
-    url: "https://ammar-muslim.github.io/crystal-hall-demo/",
-    image: `${assetBase}/assets/crystal.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع قاعة كريستال: صورة القاعة الرئيسية بالثريات",
-  },
-  {
-    title: "رويال للأثاث",
-    category: "أثاث",
-    description: "أقسام المنتجات والمعرض وطلب عرض سعر.",
-    url: "https://ammar-muslim.github.io/royal-furniture-demo/",
-    image: `${assetBase}/assets/royal.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع رويال للأثاث: صورة صالة معروضات الأثاث",
-  },
-  {
-    title: "روز حلم",
-    category: "ورد وهدايا",
-    description: "باقات ورد وعلب هدايا وتنسيق مناسبات داخل الرياض.",
-    url: "https://ammar-muslim.github.io/roz-hallam-demo/",
-    image: `${assetBase}/assets/roz.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع روز حلم: صورة باقة ورد طبيعي",
-  },
-  {
-    title: "سكة الزهور",
-    category: "تنسيق حفلات",
-    description: "كوش أعراس واستقبال وتنسيق طاولات.",
-    url: "https://ammar-muslim.github.io/sikat-alzhor-demo/",
-    image: `${assetBase}/assets/sikat.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع سكة الزهور: صورة كوش أعراس منسّق بالورد",
-  },
-  {
-    title: "رواق العقارية",
-    category: "عقارات",
-    description: "وساطة عقارية في القاهرة الكبرى، وحدات بعد معاينة وتقييم.",
-    url: "https://ammar-muslim.github.io/rawaq/",
-    image: `${assetBase}/assets/rawaq.webp`,
-    imageAlt: "لقطة من الصفحة الرئيسية لموقع رواق العقارية: صورة فيلا ونموذج بحث",
-  },
-];
+export default function HomePage() {
+  const homeDemos = demos.slice(0, 6);
 
-type Step = {
-  title: string;
-  body: string;
-};
-
-const steps: Step[] = [
-  {
-    title: "سؤال واحد قبل أي حاجة",
-    body: "مين هيفتح الصفحة، وإيه اللي محتاج يلاقيه في أول عشر ثواني. من هنا بنحدد الأقسام والهدف قبل الكود.",
-  },
-  {
-    title: "التصميم قبل التنفيذ",
-    body: "نبعتلك شكل الصفحات تشوفه وتعدّل عليه. بعد موافقتك نبدأ التنفيذ، مش قبلها.",
-  },
-  {
-    title: "تسليم وإدارة",
-    body: "ننشر الموقع، وبعد التسليم نشرحلك إزاي تعدّل المحتوى بنفسك، ونبقى موجودين للصيانة.",
-  },
-];
-
-const capabilities = [
-  "مواقع الشركات",
-  "المتاجر الإلكترونية",
-  "تطبيقات الويب",
-  "تحسين المواقع القائمة",
-];
-
-const primaryButton =
-  "inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-chalk";
-const ghostButton =
-  "inline-flex items-center justify-center rounded-full border border-line px-7 py-3.5 text-sm font-medium text-chalk transition-colors hover:border-chalk";
-
-function ProjectCard({
-  project,
-  index,
-  demo = false,
-}: {
-  project: Project;
-  index: number;
-  demo?: boolean;
-}) {
   return (
-    <li>
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex h-full flex-col"
-      >
-        <div className="overflow-hidden rounded-xl border border-line bg-panel">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            width={1200}
-            height={750}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[16/10] w-full object-cover object-top transition-opacity duration-300 group-hover:opacity-90"
-          />
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-2.5">
-          <span className="text-xs text-fog">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h3 className="text-base font-medium leading-7 transition-colors group-hover:text-accent">
-            {project.title}
-          </h3>
-          <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fog">
-            {project.category}
-          </span>
-          {demo ? (
-            <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-accent">
-              نموذج
-            </span>
-          ) : null}
-        </div>
-
-        <p className="mt-2 text-sm leading-7 text-fog">{project.description}</p>
-
-        <span className="mt-auto pt-3 text-sm text-fog transition-colors group-hover:text-accent">
-          زيارة الموقع ↗
-        </span>
-      </a>
-    </li>
-  );
-}
-
-export default function Home() {
-  return (
-    <div id="top" className="min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 sm:px-8">
-          <a href="#top" className="flex items-baseline gap-2.5">
-            <span className="text-base font-semibold tracking-[0.18em] text-chalk">
-              OPERCODE
-            </span>
-            <span className="hidden text-xs text-fog sm:inline">أوبير كود</span>
-          </a>
-
-          <nav className="hidden items-center gap-7 text-sm text-fog md:flex">
-            <a href="#services" className="transition-colors hover:text-chalk">
-              الخدمات
-            </a>
-            <a href="#work" className="transition-colors hover:text-chalk">
-              الأعمال
-            </a>
-            <a href="#process" className="transition-colors hover:text-chalk">
-              طريقة العمل
-            </a>
-          </nav>
-
-          <a
-            href={whatsappHref}
-            className="rounded-full border border-accent px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-ink"
-          >
-            تواصل
-          </a>
-        </div>
-      </header>
-
-      <main>
-        {/* أول الصفحة */}
-        <section className="border-b border-line">
-          <div className="mx-auto max-w-6xl px-6 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24">
-            <p className="text-xs tracking-[0.24em] text-fog">
-              شركة تقنية للشركات
-            </p>
-
-            <h1 className="mt-8 max-w-3xl text-balance text-[2rem] font-semibold leading-[1.35] sm:text-5xl sm:leading-[1.25] lg:text-6xl lg:leading-[1.2]">
-              نبدأ من شغلك،{" "}
-              <span className="text-accent">مش من التصميم.</span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-8 text-fog sm:text-lg sm:leading-9">
-              أوبير كود شركة تقنية تبني مواقع ومتاجر وتطبيقات ويب للشركات.
-              نقرا احتياجك الأول، نحدد اللي محتاج يتحل، وبعدين نبني ونظبط
-              ونسلّم.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a href={whatsappHref} className={primaryButton}>
-                اتكلم معانا
-              </a>
-              <a href="#work" className={ghostButton}>
-                شوف الأعمال
-              </a>
-            </div>
-
-            <ul className="mt-16 grid gap-x-8 gap-y-3 border-t border-line pt-6 text-sm text-fog sm:grid-cols-2 lg:grid-cols-4">
-              {capabilities.map((item) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <span className="h-px w-4 shrink-0 bg-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* الخدمات */}
-        <section id="services" className="scroll-mt-20 border-b border-line">
-          <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
-            <div className="flex items-baseline justify-between gap-6">
-              <h2 className="text-2xl font-semibold sm:text-3xl">الخدمات</h2>
-              <span className="text-xs tracking-[0.24em] text-fog">01</span>
-            </div>
-
-            <p className="mt-4 max-w-xl text-sm leading-7 text-fog">
-              بنشتغل على اللي الشركة محتاجاه فعلًا، مش على كل حاجة نقدر
-              نعملها. لو مشروعك مش من دول، قوللنا وإحنا نقولك بصراحة.
-            </p>
-
-            <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-              {services.map((service, index) => (
-                <article key={service.title} className="bg-ink p-7 sm:p-9">
-                  <span className="text-xs text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 text-lg font-medium leading-8">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-fog">
-                    {service.body}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* الأعمال */}
-        <section id="work" className="scroll-mt-20 border-b border-line">
-          <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
-            <div className="flex items-baseline justify-between gap-6">
-              <h2 className="text-2xl font-semibold sm:text-3xl">الأعمال</h2>
-              <span className="text-xs tracking-[0.24em] text-fog">02</span>
-            </div>
-
-            <p className="mt-4 max-w-xl text-sm leading-7 text-fog">
-              مشاريع كاملة اشتغلنا عليها ونشرناها، كل واحدة تقدر تفتحها
-              وتجربها.
-            </p>
-
-            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {realProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  index={index}
-                />
-              ))}
-            </ul>
-
-            <div className="mt-20 border-t border-line pt-12">
-              <div className="flex items-baseline justify-between gap-6">
-                <h3 className="text-xl font-semibold sm:text-2xl">نماذج</h3>
-                <span className="text-xs text-fog">٧ نماذج</span>
-              </div>
-
-              <p className="mt-4 max-w-xl text-sm leading-7 text-fog">
-                سبعة نماذج بنيناها داخليًا كأعمال مرجعية، مش مشاريع لعملاء. كل
-                واحد اتبنى لقطاع مختلف عشان يوضّح طريقة التفكير والتنفيذ.
+    <>
+      {/* الهيرو */}
+      <section className="relative overflow-hidden border-b border-stone bg-paper">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.5]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to left, rgba(15,76,85,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,76,85,0.06) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse at 70% 30%, #000 30%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 70% 30%, #000 30%, transparent 75%)",
+          }}
+        />
+        <div className="wrap relative py-14 md:py-20">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+            <div>
+              <p className="eyebrow mb-4">شركة تقنية · {site.market}</p>
+              <h1 className="h1">نبدأ من شغلك، مش من التصميم.</h1>
+              <p className="lead mt-5 max-w-xl">
+                أوبركود شركة تقنية تبني مواقع ومتاجر وتطبيقات ويب للشركات. نقرا احتياجك الأول، نحدد اللي محتاج
+                يتحل، وبعدين نبني ونسلّم.
               </p>
-
-              <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                {projects.map((project, index) => (
-                  <ProjectCard
-                    key={project.title}
-                    project={project}
-                    index={index}
-                    demo
-                  />
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* طريقة العمل */}
-        <section id="process" className="scroll-mt-20 border-b border-line">
-          <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
-            <div className="flex items-baseline justify-between gap-6">
-              <h2 className="text-2xl font-semibold sm:text-3xl">
-                طريقة العمل
-              </h2>
-              <span className="text-xs tracking-[0.24em] text-fog">03</span>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/demos" className="btn btn-primary">
+                  شوف النماذج
+                </Link>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  اتكلم معانا
+                </a>
+              </div>
+              <p className="mt-6 text-sm text-muted">
+                {arNum(projects.length)} مشاريع شغالة على النت · {arNum(demos.length)} نماذج جاهزة
+              </p>
             </div>
 
-            <p className="mt-4 max-w-xl text-sm leading-7 text-fog">
-              ثلاث خطوات واضحة، وكل خطوة بتعرف فيها إنت فين والخطوة الجاية
-              إيه.
-            </p>
-
-            <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {steps.map((step, index) => (
-                <li key={step.title} className="border-t border-line pt-6">
-                  <span className="text-xs text-accent">
-                    {String(index + 1).padStart(2, "0")}
+            <div className="relative">
+              <div className="overflow-hidden rounded-xl border border-stone bg-white shadow-[0_24px_60px_-40px_rgba(10,35,40,0.55)]">
+                <div className="flex items-center gap-1.5 border-b border-stone bg-paper px-3 py-2">
+                  <span className="h-2 w-2 rounded-full bg-stone" />
+                  <span className="h-2 w-2 rounded-full bg-stone" />
+                  <span className="h-2 w-2 rounded-full bg-stone" />
+                  <span className="ms-2 text-[0.68rem] text-muted" dir="ltr">
+                    aqar-demo
                   </span>
-                  <h3 className="mt-3 text-base font-medium leading-7">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-fog">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* تواصل */}
-        <section id="contact" className="scroll-mt-20 bg-panel">
-          <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
-            <h2 className="max-w-2xl text-balance text-[1.75rem] font-semibold leading-[1.4] sm:text-4xl sm:leading-[1.3]">
-              عندك شغل محتاج موقع أو نظام؟
-            </h2>
-
-            <p className="mt-5 max-w-xl text-sm leading-7 text-fog sm:text-base sm:leading-8">
-              ابعت سطرين عن شغلك وإيه اللي محتاج يتحل. نرد ونقولك لو ده حاجة
-              نقدر نعملها، وإيه الخطوة الجاية.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a href={whatsappHref} className={primaryButton} dir="auto">
-                واتساب: {contact.whatsappNumber || "[رقم الواتساب]"}
-              </a>
-              <a href={emailHref} className={ghostButton} dir="auto">
-                إيميل: {contact.email || "[البريد الإلكتروني]"}
-              </a>
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset("aqar.webp")}
+                  alt="لقطة من نموذج بنيان العقارية: بحث عن عقار وقائمة المدن"
+                  width={1200}
+                  height={750}
+                  className="block w-full"
+                  fetchPriority="high"
+                />
+              </div>
             </div>
           </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-fog sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span className="tracking-[0.18em] text-chalk">OPERCODE</span>
-          <span>حلول رقمية للشركات</span>
-          <span>© أوبير كود</span>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      {/* شريط القطاعات */}
+      <section className="border-b border-stone bg-white">
+        <div className="wrap flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap items-center gap-2">
+            {sectors.map((s) => (
+              <li key={s} className="badge">
+                {s}
+              </li>
+            ))}
+          </ul>
+          <p className="text-[0.92rem] text-muted">
+            {arNum(projects.length)} مشاريع شغالة و{arNum(demos.length)} نماذج جاهزة،{" "}
+            <Link href="/demos" className="font-semibold text-petrol underline decoration-stone underline-offset-4 hover:decoration-copper">
+              افتحها دلوقتي
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* الخدمات */}
+      <Section id="services">
+        <SectionHead
+          eyebrow="الخدمات"
+          title="بنشتغل على اللي الشركة محتاجاه، مش على كل حاجة نقدر نعملها"
+          lead="خمس خدمات ويب، كل واحدة ليها صفحة تشرح اللي داخل فيها والأقسام اللي بيحتاجها الموقع."
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <ServiceCard key={s.slug} service={s} />
+          ))}
+          <div className="card justify-center bg-petrol-tint/40 p-6">
+            <p className="text-[0.95rem] leading-relaxed text-petrol-dark">
+              مش لاقي اللي بتدور عليه؟
+              <br />
+              ابعتلنا على واتساب وقولنا نشاطك، وهنقولك بصراحة لو ده حاجة نقدر نعملها.
+            </p>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-4 self-start">
+              اسأل على واتساب
+            </a>
+          </div>
+        </div>
+      </Section>
+
+      {/* المشاريع */}
+      <Section id="projects" tone="white">
+        <SectionHead
+          eyebrow="مشاريع"
+          title="منتجات ومواقع اتبنت واتنشرت"
+          lead="كل واحدة شغالة على النت، تقدر تفتحها وتستخدمها. دي شغل شخصي، مش شغل عملاء مدفوع."
+          action={
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              اسأل عن مشروع مشابه
+            </a>
+          }
+        />
+        <div className="cardGrid">
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
+      </Section>
+
+      {/* النماذج */}
+      <Section id="demos">
+        <SectionHead
+          eyebrow="نماذج"
+          title="سبعة نماذج كاملة، كل واحد لقطاع"
+          lead="افتحها وتنقل فيها قبل ما تقرر. كل نموذج اتبنى لقطاع محدد، ومكتوب عليه إنه نموذج تجريبي."
+          action={
+            <Link href="/demos" className="btn btn-primary">
+              شوف السبعة
+            </Link>
+          }
+        />
+        <div className="cardGrid">
+          {homeDemos.map((d) => (
+            <DemoCard key={d.slug} demo={d} />
+          ))}
+        </div>
+      </Section>
+
+      {/* ليه تشتغل معانا */}
+      <Section tone="white">
+        <SectionHead eyebrow="ليه تشتغل معانا" title="تلات حاجات بس، وكلها بتتقاس" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {why.map((item, i) => (
+            <div key={item.title} className="rounded-xl border border-stone bg-paper p-6">
+              <span className="font-latin text-sm font-semibold text-copper-text" dir="ltr">
+                0{i + 1}
+              </span>
+              <h3 className="h3 mt-2">{item.title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* طريقة العمل */}
+      <Section>
+        <SectionHead
+          eyebrow="طريقة العمل"
+          title="أربع خطوات، وكل خطوة بتعرف فيها إنت فين"
+          action={
+            <Link href="/process" className="btn btn-ghost">
+              تفاصيل الخطوات
+            </Link>
+          }
+        />
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s) => (
+            <li key={s.n} className="rounded-xl border border-stone bg-white p-6">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-petrol text-sm font-semibold text-white">
+                {s.n}
+              </span>
+              <h3 className="h3 mt-3">{s.title}</h3>
+              <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* الأسعار */}
+      <Section tone="white">
+        <SectionHead
+          eyebrow="الأسعار"
+          title="تلات باقات، وسعر مكتوب قبل البدء"
+          lead="الباقات بتوضح شكل كل مستوى. السعر النهائي بيتحدد بعد مكالمة ٣٠ دقيقة، ومبيتغيرش بعد عرض السعر."
+          action={
+            <Link href="/pricing" className="btn btn-ghost">
+              صفحة الأسعار
+            </Link>
+          }
+        />
+        <div className="grid gap-5 md:grid-cols-3">
+          {plans.map((plan) => (
+            <div
+              key={plan.name}
+              className={`flex flex-col rounded-xl border bg-white p-6 ${
+                plan.featured ? "border-copper" : "border-stone"
+              }`}
+            >
+              <h3 className="h3">{plan.name}</h3>
+              <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{plan.description}</p>
+              <p className="mt-4 text-[1.05rem] font-semibold text-petrol">
+                {plan.price === null ? "اطلب عرض سعر" : `${plan.price} ${plan.currency}`}
+              </p>
+              <div className="mt-5">
+                <Bullets items={plan.includes.slice(0, 4)} columns={1} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted">
+          اللي بيغيّر السعر: {priceFactors.slice(0, 4).join(" · ")}.{" "}
+          <Link href="/pricing" className="font-medium text-petrol underline decoration-stone underline-offset-4">
+            التفاصيل
+          </Link>
+        </p>
+      </Section>
+
+      {/* الأسئلة */}
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="eyebrow mb-3">الأسئلة الشائعة</p>
+            <h2 className="h2">أسئلة بتتكرر قبل البدء</h2>
+            <p className="lead mt-4">لو سؤالك مش هنا، ابعت على واتساب وهنجاوب عليه من غير لف.</p>
+            <Link href="/faq" className="btn btn-ghost mt-6">
+              كل الأسئلة
+            </Link>
+          </div>
+          <FaqList items={faqs.slice(0, 6)} />
+        </div>
+      </Section>
+
+      <CtaBlock />
+    </>
   );
 }
