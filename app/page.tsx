@@ -51,6 +51,38 @@ type Project = {
   imageAlt: string;
 };
 
+const realProjects: Project[] = [
+  {
+    title: "مدار للإلكترونيات",
+    category: "تجزئة",
+    description:
+      "متجر إلكترونيات عربي كامل: أقسام للمنتجات وبحث وسلة، مبني على Next.js.",
+    url: "https://the-store-woad.vercel.app",
+    image: `${assetBase}/assets/store.webp`,
+    imageAlt:
+      "لقطة من الصفحة الرئيسية لمتجر مدار للإلكترونيات: بانر أجهزة تكييف وقائمة أقسام المنتجات",
+  },
+  {
+    title: "تقوى",
+    category: "تطبيق ويب",
+    description:
+      "موقع إسلامي فيه مواقيت الصلاة، وكتب ومقالات، ومسار للعلم الشرعي، ووضع ليلي.",
+    url: "https://taqwa-zgvn.vercel.app",
+    image: `${assetBase}/assets/taqwa.webp`,
+    imageAlt: "لقطة من الصفحة الرئيسية لموقع تقوى: مواقيت الصلاة وقائمة الأقسام",
+  },
+  {
+    title: "الموقع الشخصي",
+    category: "بورتفوليو",
+    description:
+      "صفحة شخصية بالإنجليزي: تقديم وأعمال وتواصل، بتصميم داكن ولمسة خضراء.",
+    url: "https://ammar-portfolio-rho-nine.vercel.app",
+    image: `${assetBase}/assets/portfolio.webp`,
+    imageAlt:
+      "لقطة من الصفحة الرئيسية للموقع الشخصي: الاسم والمسمى وزرّا الأعمال والتواصل",
+  },
+];
+
 const projects: Project[] = [
   {
     title: "بنيان العقارية",
@@ -142,6 +174,63 @@ const primaryButton =
   "inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-chalk";
 const ghostButton =
   "inline-flex items-center justify-center rounded-full border border-line px-7 py-3.5 text-sm font-medium text-chalk transition-colors hover:border-chalk";
+
+function ProjectCard({
+  project,
+  index,
+  demo = false,
+}: {
+  project: Project;
+  index: number;
+  demo?: boolean;
+}) {
+  return (
+    <li>
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex h-full flex-col"
+      >
+        <div className="overflow-hidden rounded-xl border border-line bg-panel">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width={1200}
+            height={750}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full object-cover object-top transition-opacity duration-300 group-hover:opacity-90"
+          />
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <span className="text-xs text-fog">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3 className="text-base font-medium leading-7 transition-colors group-hover:text-accent">
+            {project.title}
+          </h3>
+          <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fog">
+            {project.category}
+          </span>
+          {demo ? (
+            <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-accent">
+              نموذج
+            </span>
+          ) : null}
+        </div>
+
+        <p className="mt-2 text-sm leading-7 text-fog">{project.description}</p>
+
+        <span className="mt-auto pt-3 text-sm text-fog transition-colors group-hover:text-accent">
+          زيارة الموقع ↗
+        </span>
+      </a>
+    </li>
+  );
+}
 
 export default function Home() {
   return (
@@ -255,59 +344,42 @@ export default function Home() {
             </div>
 
             <p className="mt-4 max-w-xl text-sm leading-7 text-fog">
-              نماذج بنيناها داخليًا كأعمال مرجعية، مش مشاريع لعملاء. كل واحد
-              منها اتبنى لقطاع مختلف عشان يوضّح طريقة التفكير والتنفيذ.
+              مشاريع كاملة اشتغلنا عليها ونشرناها، كل واحدة تقدر تفتحها
+              وتجربها.
             </p>
 
-            <ul className="mt-12 divide-y divide-line border-y border-line">
-              {projects.map((project, index) => (
-                <li key={project.title}>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block py-6 sm:py-7"
-                  >
-                    <div className="overflow-hidden rounded-xl border border-line bg-panel">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={project.image}
-                        alt={project.imageAlt}
-                        width={1200}
-                        height={750}
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[16/10] w-full object-cover object-top transition-opacity duration-300 group-hover:opacity-90"
-                      />
-                    </div>
-
-                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-8">
-                      <span className="hidden shrink-0 text-xs text-fog sm:block sm:w-8">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <h3 className="text-lg font-medium transition-colors group-hover:text-accent">
-                            {project.title}
-                          </h3>
-                          <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fog">
-                            {project.category}
-                          </span>
-                        </div>
-                        <p className="mt-2 max-w-2xl text-sm leading-7 text-fog">
-                          {project.description}
-                        </p>
-                      </div>
-
-                      <span className="shrink-0 text-sm text-fog transition-colors group-hover:text-accent">
-                        زيارة الموقع ↗
-                      </span>
-                    </div>
-                  </a>
-                </li>
+            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {realProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  index={index}
+                />
               ))}
             </ul>
+
+            <div className="mt-20 border-t border-line pt-12">
+              <div className="flex items-baseline justify-between gap-6">
+                <h3 className="text-xl font-semibold sm:text-2xl">نماذج</h3>
+                <span className="text-xs text-fog">٧ نماذج</span>
+              </div>
+
+              <p className="mt-4 max-w-xl text-sm leading-7 text-fog">
+                سبعة نماذج بنيناها داخليًا كأعمال مرجعية، مش مشاريع لعملاء. كل
+                واحد اتبنى لقطاع مختلف عشان يوضّح طريقة التفكير والتنفيذ.
+              </p>
+
+              <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                {projects.map((project, index) => (
+                  <ProjectCard
+                    key={project.title}
+                    project={project}
+                    index={index}
+                    demo
+                  />
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
