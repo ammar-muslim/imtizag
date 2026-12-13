@@ -673,3 +673,13 @@
   .site-mobile-menu { border-radius: 16px; padding: 0.85rem; }
   .site-mobile-menu__bottom { grid-template-columns: 1fr; }
 }
+
+.site-project-menu::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 14px;
+  content: "";
+}
+.site-mega-menu { top: calc(100% + 12px); }
