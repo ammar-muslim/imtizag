@@ -16,7 +16,7 @@ export function Logo({ size = 28, mono = false, withWordmark = true, className =
         height={size}
         viewBox="0 0 32 32"
         role="img"
-        aria-label="OPERCODE"
+        aria-label="امتزاج"
         focusable="false"
       >
         <rect x="0" y="0" width="14" height="14" rx="2.5" fill={petrol} />
@@ -27,12 +27,17 @@ export function Logo({ size = 28, mono = false, withWordmark = true, className =
       {withWordmark ? (
         <span className="flex flex-col leading-none">
           <span
-            className="font-latin text-[1.02rem] font-semibold tracking-[-0.02em]"
+            className="text-[1.08rem] font-bold"
+            style={{ fontFamily: "var(--font-plex-arabic)" }}
+          >
+            امتزاج
+          </span>
+          <span
+            className="mt-0.5 text-[0.62rem] font-medium tracking-[0.16em] text-muted"
             style={{ fontFamily: "var(--font-plex-latin)" }}
           >
-            OPERCODE
+            Imtizag
           </span>
-          <span className="mt-0.5 text-[0.7rem] font-medium text-muted">أوبركود</span>
         </span>
       ) : null}
     </span>

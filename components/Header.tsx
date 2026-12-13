@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-stone bg-paper/95 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
-        <Link href="/" aria-label="OPERCODE — الرئيسية" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="امتزاج — الرئيسية" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 

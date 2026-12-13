@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 
 const demoMessage = (name: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `السلام عليكم، شفت نموذج ${name} على موقع أوبركود وعايز نسخة بشعارنا ومحتوانا.`
+    `السلام عليكم، شفت مشروع ${name} على موقع امتزاج وعايز نسخة بشعارنا ومحتوانا.`
   )}`;
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -58,7 +58,7 @@ export function DemoCard({ demo, compact = false }: { demo: Demo; compact?: bool
       />
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="badge badge-copper">نموذج تجريبي</span>
+          <span className="badge badge-copper">مشروع تجريبي</span>
           <span className="badge">{demo.sector}</span>
         </div>
         <h3 className="h3">{demo.name}</h3>
@@ -70,7 +70,7 @@ export function DemoCard({ demo, compact = false }: { demo: Demo; compact?: bool
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-petrol hover:text-copper-text"
           >
-            افتح النموذج
+            افتح المشروع
             <span aria-hidden="true">↗</span>
           </a>
           {compact ? null : (

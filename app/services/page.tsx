@@ -23,7 +23,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        facts={[{ label: "الخدمات", value: "٥ خدمات ويب" }, { label: "نماذج", value: "٧ جاهزة للفتح" }, { label: "مشاريع", value: "٣ منشورة" }]}
+        facts={[{ label: "الخدمات", value: "٥ خدمات ويب" }]}
         eyebrow="الخدمات"
         title="بنبني مواقع للشركات اللي بتشتغل على العميل مباشرة"
         lead="كل خدمة ليها صفحة تشرح المشكلة اللي بتحلها، واللي داخل فيها، والأقسام اللي بيحتاجها الموقع في القطاع ده."
@@ -32,7 +32,7 @@ export default function ServicesPage() {
           اتكلم على واتساب
         </a>
         <Link href="/demos" className="btn btn-ghost">
-          شوف النماذج
+          شوف المشاريع
         </Link>
       </PageHero>
 

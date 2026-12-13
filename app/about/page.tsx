@@ -3,12 +3,12 @@ import Link from "next/link";
 import { PageHero, Section, CtaBlock } from "@/components/ui";
 import { projects } from "@/content/projects";
 import { demos } from "@/content/demos";
-import { whatsappHref, arNum } from "@/content/site";
+import { whatsappHref } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "من نحن",
   description:
-    "أوبركود شركة تقنية تساعد الشركات على تطوير حضورها الرقمي وتحسين طريقة عملها، بفهم الاحتياج قبل اختيار الحل.",
+    "امتزاج شركة تقنية تساعد الشركات على تطوير حضورها الرقمي وتحسين طريقة عملها، بفهم الاحتياج قبل اختيار الحل.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,10 +16,10 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        facts={[{ label: "السوق", value: "السعودية والإمارات" }, { label: "مشاريع", value: "٣ منشورة" }, { label: "نماذج", value: "٧ جاهزة" }]}
+        facts={[{ label: "السوق", value: "السعودية والإمارات" }]}
         eyebrow="من نحن"
         title="شركة تقنية تبدأ بالفهم، مش بالتصميم"
-        lead="أوبركود شركة تقنية تبني حلول رقمية للشركات. نبدأ بفهم النشاط، نحدد اللي محتاج يتحسن، وبعدين نبني الحل المناسب ونختبره ونسلّمه."
+        lead="امتزاج شركة تقنية تبني حلول رقمية للشركات. نبدأ بفهم النشاط، نحدد اللي محتاج يتحسن، وبعدين نبني الحل المناسب ونختبره ونسلّمه."
       >
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
           اتكلم معانا
@@ -38,8 +38,8 @@ export default function AboutPage() {
               ولو الاحتياج طلع حاجة تانية، بنقولها بصراحة بدل ما نبيعك حاجة مش محتاجها.
             </p>
             <p>
-              ليه بنشتغل بالنماذج؟ لأن العميل محتاج يشوف الشغل قبل ما يدفع. عندنا {arNum(demos.length)} نماذج كاملة
-              و{arNum(projects.length)} مشاريع منشورة، كلها متاحة تفتحها وتتنقل فيها. ده أوضح من أي كلام عن الخبرة.
+              ليه بنوريك شغل جاهز؟ لأن العميل محتاج يشوف الشغل قبل ما يدفع. عندنا مشاريع كاملة تقدر تفتحها
+              وتتنقل فيها، ومشاريع شغالة على النت. ده أوضح من أي كلام عن الخبرة.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
               طريقة العمل بالتفصيل
             </Link>
             <Link href="/demos" className="btn btn-ghost">
-              شوف النماذج
+              شوف المشاريع
             </Link>
           </div>
         </div>

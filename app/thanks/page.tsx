@@ -22,14 +22,14 @@ export default function ThanksPage() {
           افتح واتساب
         </a>
         <Link href="/demos" className="btn btn-ghost">
-          شوف النماذج في الوقت ده
+          شوف المشاريع في الوقت ده
         </Link>
       </PageHero>
 
       <Section>
         <div className="max-w-2xl text-[1rem] leading-[1.9] text-muted">
           <p>
-            في الوقت اللي بنرد فيه، تقدر تفتح النماذج السبعة وتشوف الشكل والأقسام، أو تقرا صفحة الأسعار عشان
+            في الوقت اللي بنرد فيه، تقدر تفتح المشاريع وتشوف الشكل والأقسام، أو تقرا صفحة الأسعار عشان
             تعرف إيه اللي بيحدد السعر.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

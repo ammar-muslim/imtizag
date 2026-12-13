@@ -6,7 +6,7 @@ import { demos } from "@/content/demos";
 import { projects } from "@/content/projects";
 import { plans, priceFactors } from "@/content/pricing";
 import { faqs } from "@/content/faqs";
-import { site, whatsappHref, asset, arNum } from "@/content/site";
+import { site, whatsappHref, asset } from "@/content/site";
 
 const sectors = ["عقارات", "عيادات", "قاعات ومناسبات", "تجزئة"];
 
@@ -17,7 +17,7 @@ const why = [
   },
   {
     title: "تشوف الشغل قبل ما تدفع",
-    body: "نماذج كاملة تفتحها وتتنقل فيها، ومشاريع شغالة على النت. القرار بيتبني على حاجة شفتها.",
+    body: "مشاريع كاملة تفتحها وتتنقل فيها، ومشاريع شغالة على النت. القرار بيتبني على حاجة شفتها.",
   },
   {
     title: "نطاق ومدة مكتوبين",
@@ -56,19 +56,19 @@ export default function HomePage() {
               <p className="eyebrow mb-4">شركة تقنية · {site.market}</p>
               <h1 className="h1">نبدأ من شغلك، مش من التصميم.</h1>
               <p className="lead mt-5 max-w-xl">
-                أوبركود شركة تقنية تبني مواقع ومتاجر وتطبيقات ويب للشركات. نقرا احتياجك الأول، نحدد اللي محتاج
+                امتزاج شركة تقنية تبني مواقع ومتاجر وتطبيقات ويب للشركات. نقرا احتياجك الأول، نحدد اللي محتاج
                 يتحل، وبعدين نبني ونسلّم.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/demos" className="btn btn-primary">
-                  شوف النماذج
+                  شوف المشاريع
                 </Link>
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                   اتكلم معانا
                 </a>
               </div>
               <p className="mt-6 text-sm text-muted">
-                {arNum(projects.length)} مشاريع شغالة على النت · {arNum(demos.length)} نماذج جاهزة
+                مشاريع شغالة على النت · مشاريع جاهزة تفتحها دلوقتي
               </p>
             </div>
 
@@ -85,7 +85,7 @@ export default function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={asset("aqar.webp")}
-                  alt="لقطة من نموذج بنيان العقارية: بحث عن عقار وقائمة المدن"
+                  alt="لقطة من مشروع بنيان العقارية: بحث عن عقار وقائمة المدن"
                   width={1200}
                   height={750}
                   className="block w-full"
@@ -108,7 +108,7 @@ export default function HomePage() {
             ))}
           </ul>
           <p className="text-[0.92rem] text-muted">
-            {arNum(projects.length)} مشاريع شغالة و{arNum(demos.length)} نماذج جاهزة،{" "}
+            مشاريع شغالة وجاهزة،{" "}
             <Link href="/demos" className="font-semibold text-petrol underline decoration-stone underline-offset-4 hover:decoration-copper">
               افتحها دلوقتي
             </Link>
@@ -160,15 +160,15 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* النماذج */}
+      {/* المشاريع الجاهزة */}
       <Section id="demos">
         <SectionHead
-          eyebrow="نماذج"
-          title="سبعة نماذج كاملة، كل واحد لقطاع"
-          lead="افتحها وتنقل فيها قبل ما تقرر. كل نموذج اتبنى لقطاع محدد، ومكتوب عليه إنه نموذج تجريبي."
+          eyebrow="مشاريع جاهزة"
+          title="مشاريع كاملة، كل واحد لقطاع"
+          lead="افتحها وتنقل فيها قبل ما تقرر. كل مشروع اتبنى لقطاع محدد، ومكتوب عليه إنه مشروع تجريبي."
           action={
             <Link href="/demos" className="btn btn-primary">
-              شوف السبعة
+              شوف المشاريع
             </Link>
           }
         />

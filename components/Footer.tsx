@@ -35,7 +35,7 @@ export function Footer() {
               ))}
               <li>
                 <Link href="/demos" className="hover:text-copper-light">
-                  النماذج السبعة
+                  المشاريع
                 </Link>
               </li>
             </ul>
@@ -83,7 +83,7 @@ export function Footer() {
               <Link href="/terms" className="hover:text-white">الشروط</Link>
               <Link href="/refund" className="hover:text-white">الإلغاء والاسترجاع</Link>
             </div>
-            <p>© {new Date().getFullYear()} OPERCODE · أوبركود</p>
+            <p>© {new Date().getFullYear()} امتزاج</p>
           </div>
         </div>
       </div>

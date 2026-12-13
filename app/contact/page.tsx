@@ -7,7 +7,7 @@ import { site, whatsappHref } from "@/content/site";
 export const metadata: Metadata = {
   title: "تواصل",
   description:
-    "تواصل مع أوبركود على واتساب أو الإيميل. اكتب نشاطك وإيه اللي محتاجه، وهنرد عليك في أقرب وقت.",
+    "تواصل مع امتزاج على واتساب أو الإيميل. اكتب نشاطك وإيه اللي محتاجه، وهنرد عليك في أقرب وقت.",
   alternates: { canonical: "/contact" },
 };
 

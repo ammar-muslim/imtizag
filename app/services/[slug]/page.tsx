@@ -93,11 +93,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <Section>
           <SectionHead
             eyebrow="شوف قبل ما تقرر"
-            title="نماذج ومشاريع في نفس القطاع"
-            lead="النماذج تصاميم عرض اتبنت داخليًا، والمشاريع شغل شخصي منشور. الاتنين متاحين تفتحهم دلوقتي."
+            title="مشاريع في نفس القطاع"
+            lead="في مشاريع جاهزة للعرض اتبنت داخليًا، ومشاريع شغل شخصي منشورة. الاتنين متاحين تفتحهم دلوقتي."
             action={
               <Link href="/demos" className="btn btn-ghost">
-                كل النماذج
+                كل المشاريع
               </Link>
             }
           />

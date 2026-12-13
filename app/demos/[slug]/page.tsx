@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const demo = getDemo(slug);
   if (!demo) return {};
   return {
-    title: `نموذج ${demo.name}`,
+    title: `مشروع ${demo.name}`,
     description: demo.summary,
     alternates: { canonical: `/demos/${demo.slug}` },
   };
@@ -27,7 +27,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
 
   const others = demos.filter((d) => d.slug !== demo.slug).slice(0, 3);
   const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `السلام عليكم، شفت نموذج ${demo.name} على موقع أوبركود وعايز نسخة بشعارنا ومحتوانا.`
+    `السلام عليكم، شفت مشروع ${demo.name} على موقع امتزاج وعايز نسخة بشعارنا ومحتوانا.`
   )}`;
 
   return (
@@ -36,7 +36,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
         <div className="wrap py-12 md:py-16">
           <nav aria-label="مسار التنقل" className="mb-6 text-sm text-muted">
             <Link href="/demos" className="hover:text-petrol">
-              النماذج
+              المشاريع
             </Link>
             <span aria-hidden="true"> / </span>
             <span>{demo.name}</span>
@@ -44,14 +44,14 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <div>
               <div className="mb-3 flex flex-wrap gap-2">
-                <span className="badge badge-copper">نموذج تجريبي</span>
+                <span className="badge badge-copper">مشروع تجريبي</span>
                 <span className="badge">{demo.sector}</span>
               </div>
               <h1 className="h1">{demo.name}</h1>
               <p className="lead mt-4">{demo.summary}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  افتح النموذج
+                  افتح المشروع
                 </a>
                 <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                   اطلب نسخة بشعارك
@@ -91,7 +91,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
             <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{demo.suits}</p>
             <hr className="rule my-5" />
             <p className="text-[0.9rem] leading-relaxed text-muted">
-              النموذج ده توضيحي: المحتوى والصور والأرقام اللي جواه مش بيانات عميل حقيقي.
+              المشروع ده توضيحي: المحتوى والصور والأرقام اللي جواه مش بيانات عميل حقيقي.
             </p>
             <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn btn-accent mt-5 w-full">
               عايز نسخة بشعارك ومحتواك؟
@@ -101,7 +101,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
       </Section>
 
       <Section tone="white">
-        <h2 className="h2 mb-8">نماذج تانية</h2>
+        <h2 className="h2 mb-8">مشاريع تانية</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {others.map((d) => (
             <Link

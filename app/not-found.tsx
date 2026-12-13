@@ -13,7 +13,7 @@ export default function NotFound() {
           الرئيسية
         </Link>
         <Link href="/demos" className="btn btn-ghost">
-          النماذج
+          المشاريع
         </Link>
       </PageHero>
       <Section>
