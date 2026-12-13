@@ -85,70 +85,68 @@ export function Header() {
           </Link>
 
           <nav aria-label="القائمة الرئيسية" className="site-header__nav">
-            {nav.map((item, index) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="site-nav-link"
-                style={{ "--nav-index": index } as React.CSSProperties}
-              >
-                <span className="site-nav-link__label">{item.label}</span>
-                <span className="site-nav-link__spark" aria-hidden="true" />
-              </Link>
-            ))}
+            {nav.map((item) =>
+              item.href === "/#projects" ? (
+                <div
+                  key={item.href}
+                  className={`site-project-menu ${projectsOpen ? "is-open" : ""}`}
+                  onMouseEnter={() => setProjectsOpen(true)}
+                  onMouseLeave={() => setProjectsOpen(false)}
+                  onFocus={() => setProjectsOpen(true)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                      setProjectsOpen(false);
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="site-nav-link site-nav-link--trigger"
+                    aria-haspopup="true"
+                    aria-expanded={projectsOpen}
+                    aria-controls="desktop-project-menu"
+                    onClick={() => setProjectsOpen((value) => !value)}
+                  >
+                    <span className="site-nav-link__label">{item.label}</span>
+                    <svg className="site-nav-chevron" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                      <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span className="site-nav-link__spark" aria-hidden="true" />
+                  </button>
 
-            <div
-              className={`site-project-menu ${projectsOpen ? "is-open" : ""}`}
-              onMouseEnter={() => setProjectsOpen(true)}
-              onMouseLeave={() => setProjectsOpen(false)}
-              onFocus={() => setProjectsOpen(true)}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                  setProjectsOpen(false);
-                }
-              }}
-            >
-              <button
-                type="button"
-                className="site-nav-link site-nav-link--trigger"
-                aria-haspopup="true"
-                aria-expanded={projectsOpen}
-                aria-controls="desktop-project-menu"
-                onClick={() => setProjectsOpen((value) => !value)}
-              >
-                <span className="site-nav-link__label">المشاريع</span>
-                <svg className="site-nav-chevron" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
-                  <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="site-nav-link__spark" aria-hidden="true" />
-              </button>
-
-              <div id="desktop-project-menu" className="site-mega-menu">
-                <div className="site-mega-menu__intro">
-                  <span className="site-mega-menu__eyebrow">من الفكرة إلى التنفيذ</span>
-                  <strong>مساحات نعرض فيها طريقة تفكيرنا وشغلنا.</strong>
-                  <span>تعرّف على المشاريع والنماذج التي توضح أسلوب امتزاج في بناء الحلول.</span>
+                  <div id="desktop-project-menu" className="site-mega-menu">
+                    <div className="site-mega-menu__intro">
+                      <span className="site-mega-menu__eyebrow">من الفكرة إلى التنفيذ</span>
+                      <strong>مساحات نعرض فيها طريقة تفكيرنا وشغلنا.</strong>
+                      <span>تعرّف على المشاريع والنماذج التي توضح أسلوب امتزاج في بناء الحلول.</span>
+                    </div>
+                    <div className="site-mega-menu__links">
+                      {projectLinks.map((project) => (
+                        <Link
+                          key={project.href}
+                          href={project.href}
+                          className="site-mega-card"
+                          onClick={closeMenus}
+                        >
+                          <span className="site-mega-card__number">{project.number}</span>
+                          <span className="site-mega-card__copy">
+                            <strong>{project.title}</strong>
+                            <small>{project.description}</small>
+                          </span>
+                          <ArrowIcon diagonal />
+                        </Link>
+                      ))}
+                    </div>
+                    <span className="site-mega-menu__ornament" aria-hidden="true" />
+                  </div>
                 </div>
-                <div className="site-mega-menu__links">
-                  {projectLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="site-mega-card"
-                      onClick={closeMenus}
-                    >
-                      <span className="site-mega-card__number">{item.number}</span>
-                      <span className="site-mega-card__copy">
-                        <strong>{item.title}</strong>
-                        <small>{item.description}</small>
-                      </span>
-                      <ArrowIcon diagonal />
-                    </Link>
-                  ))}
-                </div>
-                <span className="site-mega-menu__ornament" aria-hidden="true" />
-              </div>
-            </div>
+              ) : (
+                <Link key={item.href} href={item.href} className="site-nav-link">
+                  <span className="site-nav-link__label">{item.label}</span>
+                  <span className="site-nav-link__spark" aria-hidden="true" />
+                </Link>
+              )
+            )}
           </nav>
 
           <div className="site-header__actions">
@@ -188,43 +186,46 @@ export function Header() {
               <span className="site-mobile-menu__index">القائمة الرئيسية / ٠١</span>
             </div>
             <nav aria-label="قائمة الهاتف" className="site-mobile-nav">
-              {nav.map((item, index) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMenus}
-                  className="site-mobile-nav__link"
-                >
-                  <span className="site-mobile-nav__number">٠{index + 1}</span>
-                  <span>{item.label}</span>
-                  <ArrowIcon diagonal />
-                </Link>
-              ))}
-              <div className="site-mobile-projects">
-                <button
-                  type="button"
-                  className="site-mobile-nav__link"
-                  aria-expanded={mobileProjectsOpen}
-                  onClick={() => setMobileProjectsOpen((value) => !value)}
-                >
-                  <span className="site-mobile-nav__number">٠٦</span>
-                  <span>المشاريع</span>
-                  <svg className={`site-nav-chevron ${mobileProjectsOpen ? "is-rotated" : ""}`} viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                    <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                {mobileProjectsOpen ? (
-                  <div className="site-mobile-projects__items">
-                    {projectLinks.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={closeMenus}>
-                        <span>{item.number}</span>
-                        {item.title}
-                        <ArrowIcon diagonal />
-                      </Link>
-                    ))}
+              {nav.map((item, index) =>
+                item.href === "/#projects" ? (
+                  <div className="site-mobile-projects" key={item.href}>
+                    <button
+                      type="button"
+                      className="site-mobile-nav__link"
+                      aria-expanded={mobileProjectsOpen}
+                      onClick={() => setMobileProjectsOpen((value) => !value)}
+                    >
+                      <span className="site-mobile-nav__number">٠{index + 1}</span>
+                      <span>{item.label}</span>
+                      <svg className={`site-nav-chevron ${mobileProjectsOpen ? "is-rotated" : ""}`} viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                        <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                    {mobileProjectsOpen ? (
+                      <div className="site-mobile-projects__items">
+                        {projectLinks.map((project) => (
+                          <Link key={project.href} href={project.href} onClick={closeMenus}>
+                            <span>{project.number}</span>
+                            {project.title}
+                            <ArrowIcon diagonal />
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
-              </div>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenus}
+                    className="site-mobile-nav__link"
+                  >
+                    <span className="site-mobile-nav__number">٠{index + 1}</span>
+                    <span>{item.label}</span>
+                    <ArrowIcon diagonal />
+                  </Link>
+                )
+              )}
             </nav>
             <div className="site-mobile-menu__bottom">
               <Link href="/start" className="site-header__cta" onClick={closeMenus}>
