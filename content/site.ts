@@ -24,6 +24,7 @@ export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComp
 export const nav = [
   { href: "/", label: "الرئيسية" },
   { href: "/services", label: "الخدمات" },
+  { href: "/#projects", label: "المشاريع" },
   { href: "/pricing", label: "الأسعار" },
   { href: "/process", label: "طريقة العمل" },
   { href: "/about", label: "عن امتزاج" },
