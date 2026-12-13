@@ -1,0 +1,22 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/contact/page": "/contact",
+  "/demos/[slug]/page": "/demos/[slug]",
+  "/demos/page": "/demos",
+  "/faq/page": "/faq",
+  "/icon.svg/route": "/icon.svg",
+  "/page": "/",
+  "/pricing/page": "/pricing",
+  "/privacy/page": "/privacy",
+  "/process/page": "/process",
+  "/refund/page": "/refund",
+  "/robots.txt/route": "/robots.txt",
+  "/services/[slug]/page": "/services/[slug]",
+  "/services/page": "/services",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/start/page": "/start",
+  "/terms/page": "/terms",
+  "/thanks/page": "/thanks"
+}

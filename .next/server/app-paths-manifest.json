@@ -1,0 +1,22 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/demos/[slug]/page": "app/demos/[slug]/page.js",
+  "/demos/page": "app/demos/page.js",
+  "/faq/page": "app/faq/page.js",
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/page": "app/page.js",
+  "/pricing/page": "app/pricing/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/process/page": "app/process/page.js",
+  "/refund/page": "app/refund/page.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/services/[slug]/page": "app/services/[slug]/page.js",
+  "/services/page": "app/services/page.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/start/page": "app/start/page.js",
+  "/terms/page": "app/terms/page.js",
+  "/thanks/page": "app/thanks/page.js"
+}
